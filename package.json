@@ -1,0 +1,30 @@
+{
+  "name": "@weswoo/shopify-geo-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to audit Shopify & DTC storefronts for AI search (GEO), llms.txt, AI crawler rules, canonical/hreflang, and JSON-LD schema.",
+  "license": "MIT",
+  "author": "WESWOO \u2014 Xiximu (Shenzhen) Technology Co., Ltd. <info@weswoo.com> (https://www.weswoo.com/en/)",
+  "homepage": "https://www.weswoo.com/en/shopify-geo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/weswoohk/shopify-geo-readiness-checklist.git"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-plus",
+    "geo",
+    "generative-engine-optimization",
+    "seo",
+    "llms-txt",
+    "json-ld",
+    "ecommerce",
+    "weswoo"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "shopify-geo-check": "./bin/shopify-geo-check.mjs"
+  }
+}

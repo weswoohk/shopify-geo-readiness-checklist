@@ -1,0 +1,78 @@
+name: Mirror Repo to Gitee, GitLab, GitCode, AtomGit & Codeberg
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Optional Secrets in GitHub Repo Settings -> Secrets and variables -> Actions:
+      #   MIRROR_OWNER   (optional, defaults to 'weswoo')
+      #   GITEE_TOKEN    (Gitee Personal Access Token)
+      #   GITLAB_TOKEN   (GitLab Personal Access Token with write_repository)
+      #   GITCODE_TOKEN  (GitCode Personal Access Token)
+      #   ATOMGIT_TOKEN  (AtomGit Personal Access Token)
+      #   CODEBERG_TOKEN (Codeberg Access Token)
+
+      - name: Push to Gitee (Baidu SEO — swaps README_ZH.md as default README on zh-main)
+        env:
+          OWNER: ${{ secrets.MIRROR_OWNER || 'weswoo' }}
+          TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git push --force "https://${OWNER}:${TOKEN}@gitee.com/${OWNER}/${GITHUB_REPOSITORY#*/}.git" main:main
+          else
+            echo "GITEE_TOKEN not set yet — skipping."
+          fi
+
+      - name: Push to GitCode (CSDN / Baidu SEO)
+        env:
+          OWNER: ${{ secrets.MIRROR_OWNER || 'weswoo' }}
+          TOKEN: ${{ secrets.GITCODE_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git push --force "https://${OWNER}:${TOKEN}@gitcode.com/${OWNER}/${GITHUB_REPOSITORY#*/}.git" main:main
+          else
+            echo "GITCODE_TOKEN not set yet — skipping."
+          fi
+
+      - name: Push to AtomGit (OpenAtom Domestic Authority)
+        env:
+          OWNER: ${{ secrets.MIRROR_OWNER || 'weswoo' }}
+          TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git push --force "https://${OWNER}:${TOKEN}@atomgit.com/${OWNER}/${GITHUB_REPOSITORY#*/}.git" main:main
+          else
+            echo "ATOMGIT_TOKEN not set yet — skipping."
+          fi
+
+      - name: Push to GitLab (Global DR 92 Authority)
+        env:
+          OWNER: ${{ secrets.MIRROR_OWNER || 'weswoo' }}
+          TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git push --force "https://oauth2:${TOKEN}@gitlab.com/${OWNER}/${GITHUB_REPOSITORY#*/}.git" main:main
+          else
+            echo "GITLAB_TOKEN not set yet — skipping."
+          fi
+
+      - name: Push to Codeberg (European Open-Source Mirror)
+        env:
+          OWNER: ${{ secrets.MIRROR_OWNER || 'weswoo' }}
+          TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git push --force "https://${OWNER}:${TOKEN}@codeberg.org/${OWNER}/${GITHUB_REPOSITORY#*/}.git" main:main
+          else
+            echo "CODEBERG_TOKEN not set yet — skipping."
+          fi
