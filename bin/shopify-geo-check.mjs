@@ -1,98 +1,57 @@
 #!/usr/bin/env node
 /**
- * @weswoo/shopify-geo-check
+ * @weswoo/shopify-geo-check v1.1.0
  * Zero-dependency GEO & Technical SEO readiness inspector for Shopify storefronts.
  * Reference Playbook: https://www.weswoo.com/en/guides/seo-geo/
  */
 
-const targetArg = process.argv[2];
-const jsonMode = process.argv.includes("--json");
+import { AI_SEARCH_BOTS, AI_TRAINING_BOTS, auditStorefront } from "../lib/auditor.mjs";
 
-if (!targetArg || targetArg === "-h" || targetArg === "--help") {
+const args = process.argv.slice(2);
+const jsonMode = args.includes("--json");
+const versionMode = args.includes("-v") || args.includes("--version");
+const helpMode = args.includes("-h") || args.includes("--help");
+const targetArg = args.find((a) => !a.startsWith("-"));
+
+if (versionMode) {
+  console.log("1.1.0");
+  process.exit(0);
+}
+
+if (!targetArg || helpMode) {
   console.log("Usage: npx @weswoo/shopify-geo-check <https://your-store.com> [--json]");
+  console.log("Flags: --json (machine-readable output), --version, --help");
   console.log("Docs : https://www.weswoo.com/en/shopify-geo/");
-  process.exit(targetArg ? 0 : 1);
+  process.exit(helpMode ? 0 : 1);
 }
 
-const baseUrl = new URL(targetArg.startsWith("http") ? targetArg : `https://${targetArg}`);
-const origin = baseUrl.origin;
-
-async function safeFetch(url) {
-  try {
-    const res = await fetch(url, {
-      redirect: "follow",
-      headers: { "User-Agent": "WESWOO-Shopify-GEO-Check/1.0 (+https://www.weswoo.com/en/shopify-geo/)" }
-    });
-    const text = await res.text();
-    return { ok: res.ok, status: res.status, finalUrl: res.url, text };
-  } catch (err) {
-    return { ok: false, status: 0, finalUrl: url, text: "", error: String(err.message || err) };
-  }
-}
-
-const [page, robots, llms] = await Promise.all([
-  safeFetch(baseUrl.href),
-  safeFetch(`${origin}/robots.txt`),
-  safeFetch(`${origin}/llms.txt`)
-]);
-
-const html = page.text || "";
-const canonicalMatch = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
-  || html.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
-const hreflangs = [...html.matchAll(/<link\b[^>]*hreflang=["']([^"']+)["']/gi)].map(m => m[1]);
-const jsonLdBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-
-let validJsonLd = 0;
-const schemaTypes = new Set();
-for (const [, raw] of jsonLdBlocks) {
-  try {
-    const parsed = JSON.parse(raw.trim());
-    validJsonLd++;
-    const collect = (node) => {
-      if (!node || typeof node !== "object") return;
-      if (Array.isArray(node)) { node.forEach(collect); return; }
-      if (node["@type"]) {
-        (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).forEach(t => schemaTypes.add(String(t)));
-      }
-      if (node["@graph"]) collect(node["@graph"]);
-    };
-    collect(parsed);
-  } catch {}
-}
-
-const aiBots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Googlebot", "Bingbot"];
-const mentionedBots = aiBots.filter(b => new RegExp(b, "i").test(robots.text));
-
-const report = {
-  target: baseUrl.href,
-  httpStatus: page.status,
-  canonical: canonicalMatch ? canonicalMatch[1] : null,
-  hreflangCount: hreflangs.length,
-  hreflangs: [...new Set(hreflangs)],
-  jsonLdBlocks: jsonLdBlocks.length,
-  validJsonLdBlocks: validJsonLd,
-  detectedSchemaTypes: [...schemaTypes],
-  semanticSpecTables: {
-    tableTags: (html.match(/<table\b/gi) || []).length,
-    definitionLists: (html.match(/<dl\b/gi) || []).length
-  },
-  robotsTxtStatus: robots.status,
-  explicitCrawlerRules: mentionedBots,
-  llmsTxtStatus: llms.status,
-  hasLlmsTxt: llms.ok && llms.text.length > 80,
-  referenceGuide: "https://www.weswoo.com/en/guides/seo-geo/"
-};
+const report = await auditStorefront(targetArg);
 
 if (jsonMode) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.log(`\n=== Shopify GEO & Technical SEO Readiness Audit ===`);
-  console.log(`Target URL          : ${report.target} (HTTP ${report.httpStatus})`);
+  console.log(`\n=== Shopify GEO & Technical SEO Readiness Audit (v${report.toolVersion}) ===`);
+  console.log(`Target URL          : ${report.target} -> HTTP ${report.httpStatus}${report.isShopifyDetected ? " [Shopify Detected]" : ""}`);
   console.log(`Canonical Tag       : ${report.canonical || "MISSING"}`);
+  console.log(`Indexability        : ${report.hasNoindex ? "BLOCKED (noindex)" : "Indexable"}${report.hasNoai ? " [noai/noimageai present]" : ""}`);
   console.log(`Hreflang Locales    : ${report.hreflangCount} (${report.hreflangs.join(", ") || "none"})`);
   console.log(`JSON-LD Blocks      : ${report.validJsonLdBlocks}/${report.jsonLdBlocks} valid [${report.detectedSchemaTypes.join(", ") || "none"}]`);
+  if (report.productSignals.hasProductSchema) {
+    const ps = report.productSignals;
+    console.log(`Product Offer Graph : price=${ps.hasOfferPrice} currency=${ps.hasPriceCurrency} availability=${ps.hasAvailability} id(sku/gtin)=${ps.hasIdentifier}`);
+  }
   console.log(`Crawlable Specs     : <table>=${report.semanticSpecTables.tableTags}, <dl>=${report.semanticSpecTables.definitionLists}`);
-  console.log(`robots.txt          : HTTP ${report.robotsTxtStatus} (Explicit bots: ${report.explicitCrawlerRules.join(", ") || "wildcard only"})`);
+  const searchSummary = AI_SEARCH_BOTS.map((b) => `${b}:${report.crawlerAccess[b]?.startsWith("blocked") ? "BLOCKED" : "OK"}`).join(", ");
+  const trainSummary = AI_TRAINING_BOTS.map((b) => `${b}:${report.crawlerAccess[b]?.startsWith("blocked") ? "DISALLOW" : "ALLOW"}`).join(", ");
+  console.log(`robots.txt (Search) : HTTP ${report.robotsTxtStatus} [${searchSummary}]`);
+  console.log(`robots.txt (Train)  : [${trainSummary}]${report.hasCloudflareContentSignal ? " (CF Content-Signal detected)" : ""}`);
+  console.log(`sitemap.xml         : HTTP ${report.sitemapStatus} (${report.sitemap.kind}, entries=${report.sitemap.entryCount}${report.sitemap.uniformLastmodWarning ? ", WARN: uniform lastmod" : ""})`);
   console.log(`llms.txt            : ${report.hasLlmsTxt ? "PRESENT (HTTP 200)" : `NOT FOUND (HTTP ${report.llmsTxtStatus})`}`);
+  if (report.findings.length > 0) {
+    console.log(`Findings            :`);
+    for (const f of report.findings) {
+      console.log(`  - [${f.level.toUpperCase()}] ${f.code}: ${f.message}`);
+    }
+  }
   console.log(`Full GEO Playbook   : ${report.referenceGuide}\n`);
 }

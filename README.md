@@ -1,32 +1,63 @@
 # Shopify GEO & AI Search Readiness Checklist (`@weswoo/shopify-geo-check`)
 
 [![Shopify Premier Partner](https://img.shields.io/badge/Shopify-Premier%20Partner%20%2310395-95BF47?logo=shopify&logoColor=white)](https://www.shopify.com/partners/directory/partner/10395)
-[![Shopify GEO Guide](https://img.shields.io/badge/GEO%20Playbook-weswoo.com-111111)](https://www.weswoo.com/en/shopify-geo/)
+[![Version](https://img.shields.io/badge/version-1.1.0-0A4D3C)](#changelog)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **中文文档**: 请查看 [README_ZH.md](README_ZH.md)
 
-Zero-dependency Node.js CLI & engineering checklist to audit **Shopify** and **Shopify Plus** storefronts for **Generative Engine Optimization (GEO)** across ChatGPT Search / Shopping, Perplexity, Google AI Overviews, and Bing Copilot.
+Zero-dependency Node.js CLI and ESM library to audit **Shopify** and **Shopify Plus** storefronts for **Generative Engine Optimization (GEO)** and technical SEO across ChatGPT Search / Shopping (`OAI-SearchBot`), Perplexity (`PerplexityBot`), Google AI Overviews (`Googlebot`), and Bing Copilot (`Bingbot`).
 
 Maintained by **[WESWOO](https://www.weswoo.com/en/)** (`Xiximu (Shenzhen) Technology Co., Ltd.`, official [Shopify Premier Partner #10395](https://www.shopify.com/partners/directory/partner/10395)).
 
-## Quick Start (Node.js 18+)
+## Requirements & Installation
+
+Requires **Node.js 18+** (uses built-in `fetch`, `AbortSignal.timeout`, and `node:test` — zero third-party runtime dependencies).
 
 ```bash
+# Run directly without installing:
 npx @weswoo/shopify-geo-check https://www.weswoo.com/en/
-# or output machine-readable JSON:
-npx @weswoo/shopify-geo-check https://www.weswoo.com/en/ --json
+
+# Or run from a local clone:
+git clone https://github.com/weswoohk/shopify-geo-readiness-checklist.git
+cd shopify-geo-readiness-checklist
+node ./bin/shopify-geo-check.mjs https://www.weswoo.com/en/
+npm test
 ```
 
-## What It Audits
+## CLI & Programmatic Examples
 
-1. **Canonical & Multi-Market `hreflang` Integrity** — Detects missing or mismatched canonical tags across regional storefronts. Guide: [Crawlable Links & Indexing Evidence](https://www.weswoo.com/en/guides/seo-geo/crawlable-links-and-index-evidence/).
-2. **JSON-LD Entity Graph Validation** — Parses all `application/ld+json` blocks (`Organization`, `Product`, `Offer`, `FAQPage`, `BreadcrumbList`) and flags syntax errors. Guide: [Verify Product Markup & Offer Conditions](https://www.weswoo.com/en/guides/seo-acquisition/product-markup-and-offer-conditions/).
-3. **Crawlable HTML Specification Density** — Counts semantic `<table>` and `<dl>` spec blocks so AI agents don't miss specs trapped inside images.
-4. **AI Search vs. Training Crawler Governance (`robots.txt`)** — Checks explicit rules for `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Googlebot`, and `Bingbot`. Guide: [Separate AI Search, Training & Catalog Controls](https://www.weswoo.com/en/guides/geo-acquisition/search-training-and-catalog-controls/).
-5. **`/llms.txt` Authoritative Index Detection** — Verifies whether an AI-readable site map (`llms.txt`) is published. Live reference example: https://www.weswoo.com/llms.txt.
+```bash
+# 1. Human-readable terminal audit (homepage or product page)
+npx @weswoo/shopify-geo-check https://your-store.com/products/flagship-item
 
-## Deep-Dive Shopify GEO Architecture Guides
+# 2. Machine-readable JSON output for CI/CD pipelines
+npx @weswoo/shopify-geo-check https://your-store.com --json
+```
 
-- **Shopify GEO Service & Architecture Overview**: https://www.weswoo.com/en/shopify-geo/
-- **SEO & GEO Foundations Hub**: https://www.weswoo.com/en/guides/seo-geo/
-- **AI Catalog Eligibility & Product Identity**: https://www.weswoo.com/en/guides/geo-acquisition/ai-catalog-eligibility-and-product-identity/
+```javascript
+// 3. Programmatic ESM import
+import { auditStorefront } from "@weswoo/shopify-geo-check";
+
+const report = await auditStorefront("https://www.weswoo.com/en/");
+console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
+```
+
+## What v1.1.0 Audits
+
+1. **Indexability & Meta Directive Hygiene** — Distinguishes true search `noindex` (`meta robots` / `X-Robots-Tag`) from AI-only training opt-outs (`noai` / `noimageai`) so valid storefronts aren't falsely flagged.
+2. **Canonical & Multi-Market `hreflang` Integrity** — Checks canonical tags, regional `hreflang` alternates, and `x-default` fallback.
+3. **JSON-LD & `Product` / `Offer` Eligibility** — Parses all `application/ld+json` blocks (including nested `@graph`), detects malformed JSON blocks, and verifies `Product` / `Offer` fields (`price`, `priceCurrency`, `availability`, `sku`/`gtin`).
+4. **Crawlable HTML Specification Density** — Counts semantic `<table>` and `<dl>` spec blocks so AI shopping assistants don't miss technical specs trapped inside raster images.
+5. **RFC 9309 `robots.txt` Search vs. Training Governance** — Evaluates group precedence and longest-path `Allow`/`Disallow` rules per crawler (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Googlebot`, `Bingbot` vs. `GPTBot`, `ClaudeBot`, `Google-Extended`), plus Cloudflare `Content-Signal` headers.
+6. **`/sitemap.xml` `<lastmod>` Signal-to-Noise Check** — Detects `<sitemapindex>` vs `<urlset>` and warns when every `<lastmod>` is identical (a common CI build-timestamp anti-pattern that degrades Googlebot incremental recrawling).
+7. **`/llms.txt` Authoritative Navigation Index** — Verifies whether a non-HTML `/llms.txt` index is published (`HTTP 200`).
+
+## Changelog
+
+- **v1.1.0 (2026-12-22)**: Added RFC 9309 per-bot `robots.txt` allow/disallow parser, `/sitemap.xml` uniform `<lastmod>` check, `Product`/`Offer` JSON-LD completeness check, `noai` vs `noindex` separation, 12s request timeouts, programmatic ESM export (`lib/auditor.mjs`), and `node:test` automated test suite.
+- **v1.0.0 (2026-12-10)**: Initial zero-dependency CLI release.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 WESWOO — Xiximu (Shenzhen) Technology Co., Ltd.
