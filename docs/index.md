@@ -37,3 +37,10 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 5. **RFC 9309 Per-Bot `robots.txt` Governance** — Evaluates longest-path `Allow`/`Disallow` precedence per crawler (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Googlebot`, `Bingbot`).
 6. **`/sitemap.xml` `<lastmod>` Signal-to-Noise Check** — Flags uniform build-timestamp `<lastmod>` anti-patterns that degrade incremental recrawling.
 7. **`/llms.txt` Authoritative Navigation Index** — Confirms non-HTML `/llms.txt` availability (`HTTP 200`).
+
+---
+
+## Verified Shopify Storefront UX & Architecture Teardowns
+
+- [High-Ticket Shopify Spec Comparison & Diff Toggle UX](https://www.weswoo.com/en/awol-vision-shopify-projector-comparison-calculator-ux/)
+- [75,000+ Customers & 4.8-Star Leader Custom Neon: Live Sign Quoting & Backboard Clearance on Shopify](https://www.weswoo.com/en/custom-neon-shopify-live-sign-builder-pricing-ux/)
