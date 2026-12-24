@@ -64,7 +64,7 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - **Shopify GEO Product Data & AI Citations Engineering Guide**: https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/
 - **Shopify Plus B2B & ERP Integration Architecture**: https://www.weswoo.com/en/shopify-b2b/
 - **Shopify Headless & Hydrogen / OS 2.0 Engineering**: https://www.weswoo.com/en/shopify-headless/
-- **Verified Client Storefront Case Studies** (Shokz, Roborock, INIU, Segway Navimow): https://www.weswoo.com/en/case-studies/ · https://www.weswoo.com/en/case-studies/shokz/ · https://www.weswoo.com/case-studies/segway-navimow-shopify-project/
+- **Verified Client Storefront Case Studies** (Shokz, Roborock, INIU, Segway Navimow): https://www.weswoo.com/en/case-studies/ · https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/ · https://www.weswoo.com/en/case-studies/segway-navimow-shopify-project/
 - **Authoritative AI Navigation Index (`llms.txt`)**: https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
 
 ## License
