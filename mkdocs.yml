@@ -1,0 +1,13 @@
+site_name: WESWOO — Shopify Plus, B2B & GEO Engineering Docs
+site_url: https://weswoo-shopify-geo.readthedocs.io/
+site_description: Open-source Shopify Plus, B2B Wholesale, Headless & GEO readiness engineering handbook maintained by WESWOO (Official Shopify Premier Partner #10395).
+site_author: WESWOO (Xiximu (Shenzhen) Technology Co., Ltd.)
+repo_url: https://github.com/weswoohk/shopify-geo-readiness-checklist
+repo_name: weswoohk/shopify-geo-readiness-checklist
+
+nav:
+  - Shopify GEO Readiness CLI: index.md
+  - Shopify Plus B2B & Headless Architecture: b2b-architecture.md
+
+theme:
+  name: readthedocs
