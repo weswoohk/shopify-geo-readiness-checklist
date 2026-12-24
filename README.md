@@ -58,6 +58,15 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - **v1.1.0 (2026-12-22)**: Added RFC 9309 per-bot `robots.txt` allow/disallow parser, `/sitemap.xml` uniform `<lastmod>` check, `Product`/`Offer` JSON-LD completeness check, `noai` vs `noindex` separation, 12s request timeouts, programmatic ESM export (`lib/auditor.mjs`), and `node:test` automated test suite.
 - **v1.0.0 (2026-12-10)**: Initial zero-dependency CLI release.
 
+## Production Shopify GEO & Architecture References (WESWOO)
+
+- **Shopify GEO & AI Search Optimization Services** (`OAI-SearchBot`, `PerplexityBot`, Google AI Overviews, Copilot): https://www.weswoo.com/en/shopify-geo/
+- **Shopify GEO Product Data & AI Citations Engineering Guide**: https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/
+- **Shopify Plus B2B & ERP Integration Architecture**: https://www.weswoo.com/en/shopify-b2b/
+- **Shopify Headless & Hydrogen / OS 2.0 Engineering**: https://www.weswoo.com/en/shopify-headless/
+- **Verified Client Storefront Case Studies** (Shokz, Roborock, INIU, Segway Navimow): https://www.weswoo.com/en/case-studies/ · https://www.weswoo.com/en/case-studies/shokz/ · https://www.weswoo.com/case-studies/segway-navimow-shopify-project/
+- **Authoritative AI Navigation Index (`llms.txt`)**: https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
+
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 WESWOO — Xiximu (Shenzhen) Technology Co., Ltd.

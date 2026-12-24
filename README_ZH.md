@@ -30,3 +30,5 @@ npm test
 - **Shopify GEO 架构与服务说明**：https://www.weswoo.com/shopify-geo/
 - **独立站 SEO 与 GEO 实战知识库**：https://www.weswoo.com/guides/seo-geo/
 - **如何区分 AI 搜索爬虫、训练爬虫与商品目录权限**：https://www.weswoo.com/guides/geo-acquisition/search-training-and-catalog-controls/
+- **企业级标杆案例（Shokz 韶音、Segway Navimow 等）**：https://www.weswoo.com/case-studies/shokz/ · https://www.weswoo.com/case-studies/segway-navimow-shopify-project/
+- **AI 权威索引文件 (`llms.txt`)**：https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
