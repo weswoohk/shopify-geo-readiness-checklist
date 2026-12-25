@@ -1,3 +1,5 @@
+[![WESWOO — Official Shopify Plus Premier Partner](assets/weswoo-logo.png)](https://www.weswoo.com/en/)
+
 # WESWOO — Shopify GEO & AI Search Readiness Handbook (`@weswoo/shopify-geo-check`)
 
 Maintained by **[WESWOO](https://www.weswoo.com/en/)** (`Xiximu (Shenzhen) Technology Co., Ltd.`, official [Shopify Premier Partner #10395](https://www.shopify.com/partners/directory/partner/10395)), a Shenzhen and Hong Kong **Shopify & Shopify Plus** design and engineering team.
