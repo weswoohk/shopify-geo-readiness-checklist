@@ -25,10 +25,14 @@ node ./bin/shopify-geo-check.mjs https://www.weswoo.com/en/ --json
 npm test
 ```
 
-## 参考技术文档
+## 参考技术文档（0 跳转规范直链）
 
-- **Shopify GEO 架构与服务说明**：https://www.weswoo.com/shopify-geo/
+- **Shopify Plus 企业级建站与平台迁移**：https://www.weswoo.com/shopify-plus/
+- **Shopify B2B 批发独立站与分级报价开发**：https://www.weswoo.com/shopify-b2b/
+- **Shopify Hydrogen 无头独立站定制开发**：https://www.weswoo.com/shopify-headless/
+- **Shopify ERP / WMS / OMS 系统集成开发**：https://www.weswoo.com/integration/
+- **Shopify GEO 生成式 AI 搜索优化服务**：https://www.weswoo.com/shopify-geo/
+- **Shopify 独立站转化率优化与长效技术运营**：https://www.weswoo.com/operations/
 - **独立站 SEO 与 GEO 实战知识库**：https://www.weswoo.com/guides/seo-geo/
-- **如何区分 AI 搜索爬虫、训练爬虫与商品目录权限**：https://www.weswoo.com/guides/geo-acquisition/search-training-and-catalog-controls/
-- **企业级标杆案例（Shokz 韶音、Segway Navimow 等）**：https://www.weswoo.com/case-studies/shokz/ · https://www.weswoo.com/case-studies/segway-navimow-shopify-project/
+- **企业级标杆案例（Shokz 韶音、石头科技、九号割草机器人等）**：https://www.weswoo.com/case-studies/ · https://www.weswoo.com/case-studies/shokz-uk-shopify-project/ · https://www.weswoo.com/case-studies/roborock-australia-shopify-project/ · https://www.weswoo.com/case-studies/segway-navimow-shopify-project/
 - **AI 权威索引文件 (`llms.txt`)**：https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
