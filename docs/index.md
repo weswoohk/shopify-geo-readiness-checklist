@@ -54,4 +54,4 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - [75,000+ Customers & 4.8-Star Leader Custom Neon: Live Sign Quoting & Backboard Clearance on Shopify](https://www.weswoo.com/en/custom-neon-shopify-live-sign-builder-pricing-ux/)
 - [Structured Product Data & ChatGPT Shopping Readiness for Shopify](https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/)
 - [Shopify Payments Mainland China Eligibility, Costs & Switching Guide](https://www.weswoo.com/en/shopify-payments-mainland-china-eligibility-costs-switching/)
-- [\ Category Leader nutribullet Shopify Faceted Filter & Single-Pill Relaxation Teardown](https://www.weswoo.com/en/nutribullet-shopify-faceted-filter-pill-relaxation-ux/)
+- [Category Leader nutribullet Shopify Faceted Filter & Single-Pill Relaxation Teardown](https://www.weswoo.com/en/nutribullet-shopify-faceted-filter-pill-relaxation-ux/)
