@@ -6,7 +6,7 @@ Companion architectural guide maintained by **[WESWOO](https://www.weswoo.com/en
 
 ## 1. Shopify Plus Enterprise & Platform Migration
 
-When migrating from Salesforce Commerce Cloud (SFCC), Magento / Adobe Commerce, or WooCommerce to **Shopify Plus**, preserving organic rankings and AI entity citations requires:
+When migrating from Salesforce Commerce Cloud (SFCC), Magento / Adobe Commerce, or custom legacy monoliths to **Shopify Plus**, preserving organic rankings and AI entity citations requires:
 
 - Deterministic URL slug mapping and tested 301 redirect rules before cutover;
 - Preserved regional `hreflang` clusters and canonical alignment across Shopify Markets;
@@ -15,8 +15,9 @@ When migrating from Salesforce Commerce Cloud (SFCC), Magento / Adobe Commerce, 
 
 Canonical guides:
 
-- [Shopify Plus Enterprise Architecture](https://www.weswoo.com/en/shopify-plus/)
+- [Shopify Plus checkout & multi-market architecture](https://www.weswoo.com/en/shopify-plus/)
 - [Shopify Store Migration Playbooks](https://www.weswoo.com/en/guides/migration/)
+- [Shokz UK & Multi-Market Shopify Case Study](https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/)
 
 ---
 
@@ -30,8 +31,9 @@ High-ticket hardware and multi-distributor brands running native **Shopify Plus 
 
 Canonical guides & open-source workbooks:
 
-- [Shopify B2B & Wholesale Systems](https://www.weswoo.com/en/shopify-b2b/)
-- [ERP, OMS & CRM Integrations](https://www.weswoo.com/en/integration/)
+- [B2B Shopify developer for tiered pricing & company catalogs](https://www.weswoo.com/en/shopify-b2b/)
+- [Custom middleware & webhook sync for Shopify Plus](https://www.weswoo.com/en/integration/)
+- [ExBrite Retail & Custom Project Quote Split Case Study](https://www.weswoo.com/en/case-studies/allsumhome-exbrite-shopify-project/)
 - [108 Bilingual Shopify Plus B2B Excel Formula Workbooks (GitHub)](https://github.com/weswoohk/shopify-plus-b2b-worksheets)
 
 ---
@@ -42,6 +44,8 @@ Most DTC and B2B brands achieve superior Core Web Vitals and lower total cost of
 
 Canonical guides:
 
-- [Shopify Headless & Hydrogen Engineering](https://www.weswoo.com/en/shopify-headless/)
+- [Headless Shopify architecture & Storefront API engineering](https://www.weswoo.com/en/shopify-headless/)
+- [Ongoing Shopify Plus technical operations & CRO](https://www.weswoo.com/en/operations/)
+- [TERMINO Modular Kitchen Spatial Storefront Case Study](https://www.weswoo.com/en/case-studies/termino-shopify-storefront-project/)
 - [Storefront Design & Product UX Guides](https://www.weswoo.com/en/guides/design/)
 - [WESWOO Substack Engineering Column](https://weswoo.substack.com/)

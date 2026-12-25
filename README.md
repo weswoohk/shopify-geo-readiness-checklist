@@ -39,7 +39,7 @@ npx @weswoo/shopify-geo-check https://your-store.com --json
 // 3. Programmatic ESM import
 import { auditStorefront } from "@weswoo/shopify-geo-check";
 
-const report = await auditStorefront("https://www.weswoo.com/en/");
+const report = await auditStorefront('https://www.weswoo.com/en/');
 console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 ```
 
@@ -60,11 +60,15 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 
 ## Production Shopify GEO & Architecture References (WESWOO)
 
-- **Shopify GEO & AI Search Optimization Services** (`OAI-SearchBot`, `PerplexityBot`, Google AI Overviews, Copilot): https://www.weswoo.com/en/shopify-geo/
-- **Shopify GEO Product Data & AI Citations Engineering Guide**: https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/
-- **Shopify Plus B2B & ERP Integration Architecture**: https://www.weswoo.com/en/shopify-b2b/
-- **Shopify Headless & Hydrogen / OS 2.0 Engineering**: https://www.weswoo.com/en/shopify-headless/
-- **Verified Client Storefront Case Studies** (Shokz, Roborock, INIU, Segway Navimow): https://www.weswoo.com/en/case-studies/ · https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/ · https://www.weswoo.com/en/case-studies/segway-navimow-shopify-project/
+- [Shopify Plus custom storefront & migration engineering](https://www.weswoo.com/en/shopify-plus/)
+- [Shopify Plus B2B wholesale portal development](https://www.weswoo.com/en/shopify-b2b/)
+- [Shopify Hydrogen & headless storefront development](https://www.weswoo.com/en/shopify-headless/)
+- [Shopify ERP, NetSuite & 3PL WMS integration](https://www.weswoo.com/en/integration/)
+- [Shopify GEO & AI search optimization services](https://www.weswoo.com/en/shopify-geo/) (`OAI-SearchBot`, `PerplexityBot`, Google AI Overviews, Copilot)
+- [Shopify conversion rate optimization & storefront retention](https://www.weswoo.com/en/operations/)
+- [Structured product data & ChatGPT shopping readiness guide](https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/)
+- [High-Ticket Shopify Spec Comparison & Diff Toggle UX](https://www.weswoo.com/en/awol-vision-shopify-projector-comparison-calculator-ux/)
+- **Verified Client Storefront Case Studies**: [All Case Studies](https://www.weswoo.com/en/case-studies/) · [Shokz UK Shopify Project](https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/) · [Roborock Australia Shopify Project](https://www.weswoo.com/en/case-studies/roborock-australia-shopify-project/) · [Segway Navimow Shopify Project](https://www.weswoo.com/en/case-studies/segway-navimow-shopify-project/)
 - **Authoritative AI Navigation Index (`llms.txt`)**: https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
 
 ## License

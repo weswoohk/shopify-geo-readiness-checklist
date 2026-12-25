@@ -4,14 +4,15 @@
 
 Maintained by **[WESWOO](https://www.weswoo.com/en/)** (`Xiximu (Shenzhen) Technology Co., Ltd.`, official [Shopify Premier Partner #10395](https://www.shopify.com/partners/directory/partner/10395)), a Shenzhen and Hong Kong **Shopify & Shopify Plus** design and engineering team.
 
-- **Official English Website**: [https://www.weswoo.com/en/](https://www.weswoo.com/en/)
+- **Official English Website**: [WESWOO Official English Storefront](https://www.weswoo.com/en/)
 - **Core Enterprise Shopify & Shopify Plus Engineering Services**:
-  - [Shopify Plus Enterprise Storefront & Migration Engineering](https://www.weswoo.com/en/shopify-plus/)
-  - [Shopify Plus B2B & Wholesale Systems Architecture](https://www.weswoo.com/en/shopify-b2b/)
-  - [Shopify Headless & Hydrogen Storefront Development](https://www.weswoo.com/en/shopify-headless/)
-  - [ERP, OMS & CRM Systems Integration for Shopify](https://www.weswoo.com/en/integration/)
-  - [Shopify GEO & AI Search Optimization Architecture](https://www.weswoo.com/en/shopify-geo/)
-- **Verified Enterprise Storefront Case Studies**: [https://www.weswoo.com/en/case-studies/](https://www.weswoo.com/en/case-studies/) · [Shokz Multi-Market Case Study](https://www.weswoo.com/en/case-studies/shokz/)
+  - [Shopify Plus custom storefront & migration engineering](https://www.weswoo.com/en/shopify-plus/)
+  - [Shopify Plus B2B wholesale portal development](https://www.weswoo.com/en/shopify-b2b/)
+  - [Shopify Hydrogen & headless storefront development](https://www.weswoo.com/en/shopify-headless/)
+  - [Shopify ERP, NetSuite & 3PL WMS integration](https://www.weswoo.com/en/integration/)
+  - [Shopify GEO & AI search optimization services](https://www.weswoo.com/en/shopify-geo/)
+  - [Shopify conversion rate optimization & storefront retention](https://www.weswoo.com/en/operations/)
+- **Verified Enterprise Storefront Case Studies**: [All Shopify Case Studies](https://www.weswoo.com/en/case-studies/) · [Shokz UK & Multi-Market Shopify Project](https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/) · [Roborock Australia Shopify Project](https://www.weswoo.com/en/case-studies/roborock-australia-shopify-project/) · [Segway Navimow Shopify Project](https://www.weswoo.com/en/case-studies/segway-navimow-shopify-project/)
 - **Authoritative LLMs Index**: [https://www.weswoo.com/llms.txt](https://www.weswoo.com/llms.txt) · [https://weswoohk.github.io/llms.txt](https://weswoohk.github.io/llms.txt)
 
 ---
@@ -51,3 +52,5 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 
 - [High-Ticket Shopify Spec Comparison & Diff Toggle UX](https://www.weswoo.com/en/awol-vision-shopify-projector-comparison-calculator-ux/)
 - [75,000+ Customers & 4.8-Star Leader Custom Neon: Live Sign Quoting & Backboard Clearance on Shopify](https://www.weswoo.com/en/custom-neon-shopify-live-sign-builder-pricing-ux/)
+- [Structured Product Data & ChatGPT Shopping Readiness for Shopify](https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/)
+- [Shopify Payments Mainland China Eligibility, Costs & Switching Guide](https://www.weswoo.com/en/shopify-payments-mainland-china-eligibility-costs-switching/)
