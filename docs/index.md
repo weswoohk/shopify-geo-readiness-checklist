@@ -55,3 +55,4 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - [Structured Product Data & ChatGPT Shopping Readiness for Shopify](https://www.weswoo.com/en/shopify-geo-product-data-ai-citations/)
 - [Shopify Payments Mainland China Eligibility, Costs & Switching Guide](https://www.weswoo.com/en/shopify-payments-mainland-china-eligibility-costs-switching/)
 - [Category Leader nutribullet Shopify Faceted Filter & Single-Pill Relaxation Teardown](https://www.weswoo.com/en/nutribullet-shopify-faceted-filter-pill-relaxation-ux/)
+- [Red Dot Winner Master & Dynamic and FPGA Leader Analogue: Shopify Plus Engraving & Drop Limits Teardown](https://www.weswoo.com/en/master-dynamic-analogue-shopify-engraving-drop-limits-ux/)
