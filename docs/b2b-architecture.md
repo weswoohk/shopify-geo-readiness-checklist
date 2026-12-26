@@ -13,6 +13,8 @@ When migrating from Salesforce Commerce Cloud (SFCC), Magento / Adobe Commerce, 
 - Validated `Product`, `Offer`, `BreadcrumbList`, and `Organization` JSON-LD parity;
 - Checkout Extensibility UI extensions replacing deprecated `checkout.liquid` and legacy ScriptTags.
 
+[![WESWOO Shopify Plus Custom Checkout — Hide Selected Payment Methods & Reorder Shipping Options](assets/shopify-plus-custom-checkout.jpg)](https://www.weswoo.com/en/shopify-plus/)
+
 Canonical guides:
 
 - [Shopify Plus checkout & multi-market architecture](https://www.weswoo.com/en/shopify-plus/)
@@ -28,6 +30,10 @@ High-ticket hardware and multi-distributor brands running native **Shopify Plus 
 - **Company & Location Hierarchies**: Assigning location-specific catalogs, currencies, tax exemptions, and net payment terms;
 - **Case-Pack & MOQ Guardrails**: Zero-dependency Liquid and Cart Transform validations preventing invalid partial-carton wholesale checkouts;
 - **ERP / OMS / CRM GraphQL Pipelines**: Idempotent webhook ingestion and read-only inventory reconciliation queries.
+
+[![WESWOO Shopify B2B Payment Terms & Draft Order Approval Portal](assets/shopify-b2b-payment-terms.jpg)](https://www.weswoo.com/en/shopify-b2b/)
+
+[![WESWOO Shopify ERP Order & Shipping Status Integration](assets/shopify-erp-order-sync.jpg)](https://www.weswoo.com/en/integration/)
 
 Canonical guides & open-source workbooks:
 
