@@ -56,3 +56,4 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - [Shopify Payments Mainland China Eligibility, Costs & Switching Guide](https://www.weswoo.com/en/shopify-payments-mainland-china-eligibility-costs-switching/)
 - [Category Leader nutribullet Shopify Faceted Filter & Single-Pill Relaxation Teardown](https://www.weswoo.com/en/nutribullet-shopify-faceted-filter-pill-relaxation-ux/)
 - [Red Dot Winner Master & Dynamic and FPGA Leader Analogue: Shopify Plus Engraving & Drop Limits Teardown](https://www.weswoo.com/en/master-dynamic-analogue-shopify-engraving-drop-limits-ux/)
+- [Benchmarking Audio Advice & Shopify Product Taxonomy: Category Metafield Swatches, 25-Filter Limits & 10,000-Char Search Windows](https://www.weswoo.com/en/shopify-product-taxonomy-category-metafields-search-discovery/)
