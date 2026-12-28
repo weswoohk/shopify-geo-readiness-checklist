@@ -57,3 +57,4 @@ console.log(report.crawlerAccess["OAI-SearchBot"], report.findings);
 - [Category Leader nutribullet Shopify Faceted Filter & Single-Pill Relaxation Teardown](https://www.weswoo.com/en/nutribullet-shopify-faceted-filter-pill-relaxation-ux/)
 - [Red Dot Winner Master & Dynamic and FPGA Leader Analogue: Shopify Plus Engraving & Drop Limits Teardown](https://www.weswoo.com/en/master-dynamic-analogue-shopify-engraving-drop-limits-ux/)
 - [Benchmarking Audio Advice & Shopify Product Taxonomy: Category Metafield Swatches, 25-Filter Limits & 10,000-Char Search Windows](https://www.weswoo.com/en/shopify-product-taxonomy-category-metafields-search-discovery/)
+- [4 Staff, 6 Apparel Brands & 199 Collections: Benchmarking Maggy London on Shopify Sidekick Admin Apps, Reusable Skills & Bulk Store Changes](https://www.weswoo.com/en/shopify-sidekick-admin-apps-reusable-skills-bulk-store-changes/)
