@@ -8,6 +8,7 @@ repo_name: weswoohk/shopify-geo-readiness-checklist
 nav:
   - Shopify GEO Readiness CLI: index.md
   - Shopify Plus B2B & Headless Architecture: b2b-architecture.md
+  - Replatforming 10-Entry Pre-Launch Audit: replatforming-entry-audit.md
 
 theme:
   name: readthedocs

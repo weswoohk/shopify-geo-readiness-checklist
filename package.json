@@ -1,6 +1,6 @@
 {
   "name": "@weswoo/shopify-geo-check",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency CLI & ESM library to audit Shopify & DTC storefronts for AI search (GEO), RFC 9309 AI crawler rules, llms.txt, sitemap lastmod hygiene, canonical/hreflang, and Product/Offer JSON-LD.",
   "license": "MIT",
   "author": "WESWOO — Xiximu (Shenzhen) Technology Co., Ltd. <info@weswoo.com> (https://www.weswoo.com/en/)",
@@ -37,7 +37,8 @@
     "node": ">=18.0.0"
   },
   "bin": {
-    "shopify-geo-check": "./bin/shopify-geo-check.mjs"
+    "shopify-geo-check": "./bin/shopify-geo-check.mjs",
+    "shopify-replatform-audit": "./bin/shopify-replatform-audit.mjs"
   },
   "scripts": {
     "test": "node --test"
